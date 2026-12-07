@@ -1,61 +1,20 @@
-import { createServerClient } from '@supabase/ssr'
-import { NextResponse, type NextRequest } from 'next/server'
-import {
-  clearSupabaseAuthCookies,
-  isRefreshTokenNotFoundError,
-} from '@/lib/supabase-auth'
+// Session refresh and auth page redirects come from the package
+// (@rhino-automotive-glass/auth-ui/server); do not copy that logic back here.
+// Only /admin needs sign-in: the catalog and /api stay public (API routes do
+// their own role checks), and /auth/* and /reset-password stay open so email
+// links work.
+import { createAuthProxy } from '@rhino-automotive-glass/auth-ui/server'
 
-export async function proxy(request: NextRequest) {
-  let supabaseResponse = NextResponse.next({ request })
-
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll()
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) =>
-            request.cookies.set(name, value)
-          )
-          supabaseResponse = NextResponse.next({ request })
-          cookiesToSet.forEach(({ name, value, options }) =>
-            supabaseResponse.cookies.set(name, value, options)
-          )
-        },
-      },
-    }
-  )
-
-  // Refresh the session — do NOT remove this line
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser()
-
-  const shouldClearAuthCookies = isRefreshTokenNotFoundError(authError)
-
-  if (shouldClearAuthCookies) {
-    supabaseResponse = clearSupabaseAuthCookies(request, supabaseResponse)
-  }
-
-  // Redirect unauthenticated users away from protected routes
-  if (!user && request.nextUrl.pathname.startsWith('/admin')) {
-    const url = request.nextUrl.clone()
-    url.pathname = '/login'
-    const redirectResponse = NextResponse.redirect(url)
-    return shouldClearAuthCookies
-      ? clearSupabaseAuthCookies(request, redirectResponse)
-      : redirectResponse
-  }
-
-  return supabaseResponse
-}
+export const proxy = createAuthProxy({
+  supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  supabaseKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+  isProtected: (path) => path.startsWith('/admin'),
+})
 
 export const config = {
+  // Next.js reads this statically, so it stays in the app.
+  // Static images excluded: the AuthLayout background must load signed out.
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico)$).*)',
   ],
 }
