@@ -1,6 +1,6 @@
-// Rhino auth-ui standard constants. Imported by client pages, so keep this
-// file free of server-only imports. GUEST_ONLY_PATHS / isOpenAuthPath from the
-// standard are omitted: src/proxy.ts only protects /admin and needs neither.
+// Rhino auth-ui app constants. Merge into the app's existing constants file;
+// keep its other exports. Route classes, callback error messages and
+// safeRedirectPath live in the package, not here.
 
 /**
  * Self-signup switch. false: /signup 404s and the login page shows an
@@ -10,29 +10,8 @@
 export const SIGNUP_ENABLED = true
 
 /**
- * Passed to both SignupForm and UpdatePasswordForm. Keep at or above the
- * Supabase project's Auth minimum_password_length, or the form accepts
- * passwords the server rejects.
+ * Passed to SignupForm, UpdatePasswordForm and ChangePasswordForm (8, their
+ * default). Imported by client pages; server code imports it from
+ * '@rhino-automotive-glass/auth-ui/server' instead.
  */
-export const MIN_PASSWORD_LENGTH = 8
-
-/**
- * /auth/callback redirects to /login?error=<code>. The login page shows only
- * these fixed messages, never the raw query value: anyone can craft a
- * /login?error=... link, so echoing it would let them write on our page.
- */
-export const AUTH_CALLBACK_ERRORS = {
-  link_invalid:
-    'That link is invalid or has expired. Request a new one and use the latest email.',
-  link_incomplete:
-    'That link is incomplete. Open the latest link from your email.',
-} as const
-
-export type AuthCallbackErrorCode = keyof typeof AUTH_CALLBACK_ERRORS
-
-export function authCallbackErrorMessage(code: string): string {
-  // Object.hasOwn: "toString" and friends must not resolve to prototype members.
-  return Object.hasOwn(AUTH_CALLBACK_ERRORS, code)
-    ? AUTH_CALLBACK_ERRORS[code as AuthCallbackErrorCode]
-    : AUTH_CALLBACK_ERRORS.link_invalid
-}
+export { MIN_PASSWORD_LENGTH } from '@rhino-automotive-glass/auth-ui'

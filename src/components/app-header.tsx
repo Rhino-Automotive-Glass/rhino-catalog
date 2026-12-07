@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, Settings, Tags } from "lucide-react";
+import { BookOpen, KeyRound, Settings, Tags } from "lucide-react";
 
 import { LogoutButton } from "@/components/logout-button";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -67,6 +67,15 @@ export function AppHeader({ area, activeAdminSection }: AppHeaderProps) {
         </nav>
 
         <div className="order-2 ml-auto flex shrink-0 items-center gap-2 sm:order-3 sm:ml-0">
+          <Link
+            href="/admin/account/password"
+            aria-label="Change password"
+            title="Change password"
+            className="flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <KeyRound className="h-4 w-4" />
+            <span className="hidden sm:inline">Password</span>
+          </Link>
           <LogoutButton />
           <ThemeToggle />
         </div>
