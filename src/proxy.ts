@@ -2,7 +2,8 @@
 // (@rhino-automotive-glass/auth-ui/server); do not copy that logic back here.
 // Only /admin needs sign-in: the catalog and /api stay public (API routes do
 // their own role checks), and /auth/* and /reset-password stay open so email
-// links work.
+// links work. Signed in, /reset-password opens only right after a recovery or
+// invite link; other signed-in users go to /.
 import { createAuthProxy } from '@rhino-automotive-glass/auth-ui/server'
 
 export const proxy = createAuthProxy({
