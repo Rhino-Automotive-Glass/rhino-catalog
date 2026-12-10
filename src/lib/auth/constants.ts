@@ -10,7 +10,7 @@
 export const SIGNUP_ENABLED = true
 
 /**
- * Passed to SignupForm, UpdatePasswordForm and ChangePasswordForm (8, their
+ * Passed to SignupForm, UpdatePasswordForm and ChangePasswordForm (6, their
  * default). Imported by client pages; server code imports it from
  * '@rhino-automotive-glass/auth-ui/server' instead.
  */
