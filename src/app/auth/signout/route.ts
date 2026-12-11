@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { NextResponse, type NextRequest } from 'next/server'
+import { getAuthCookieOptions } from '@rhino-automotive-glass/auth-ui/server'
 import {
   clearSupabaseAuthCookies,
   isRefreshTokenNotFoundError,
@@ -40,6 +41,8 @@ export async function POST(request: NextRequest) {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
+      // Shared by every Rhino app on *.app.rhinoautoglass.mx, host-only elsewhere.
+      cookieOptions: getAuthCookieOptions(request.nextUrl.hostname),
       cookies: {
         getAll() {
           return cookieStore.getAll()
