@@ -1,4 +1,5 @@
 import { isAuthApiError } from "@supabase/supabase-js";
+import { getAuthCookieOptions } from "@rhino-automotive-glass/auth-ui/server";
 import type { NextRequest, NextResponse } from "next/server";
 
 const REFRESH_TOKEN_NOT_FOUND = "refresh_token_not_found";
@@ -41,9 +42,12 @@ export function clearSupabaseAuthCookies<T extends NextResponse>(
     .filter((cookie) => isProjectAuthCookie(cookie.name, authCookieName))
     .forEach((cookie) => {
       request.cookies.set(cookie.name, "");
+      // On *.app.rhinoautoglass.mx the cookie belongs to the shared zone, and
+      // a deletion without that domain would leave it in place.
       response.cookies.set(cookie.name, "", {
         path: "/",
         maxAge: 0,
+        ...getAuthCookieOptions(request.nextUrl.hostname),
       });
     });
 
