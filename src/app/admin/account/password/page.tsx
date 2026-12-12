@@ -11,8 +11,9 @@ export default function ChangePasswordPage() {
   const supabase = createClient()
 
   return (
-    <div className="mx-auto max-w-sm space-y-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-bold text-slate-900">Change password</h1>
+    // Spanish like the form; the app's <html lang> is en.
+    <div lang="es" className="mx-auto max-w-sm space-y-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+      <h1 className="text-2xl font-bold text-slate-900">Cambiar contraseña</h1>
       <ChangePasswordForm
         supabase={supabase}
         minLength={MIN_PASSWORD_LENGTH}

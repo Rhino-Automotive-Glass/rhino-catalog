@@ -12,7 +12,7 @@ export default function AuthRootLayout({
       backgroundImage="/parabrisas-medallones-van-camioneta-autobuses.webp"
       backgroundAlt="Rhino Automotive Glass"
       title="Rhino Catalog"
-      subtitle="Product catalog"
+      subtitle="Catálogo de productos"
     >
       {children}
     </AuthLayout>
