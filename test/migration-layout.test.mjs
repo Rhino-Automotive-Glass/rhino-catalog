@@ -32,6 +32,8 @@ test("active migrations contain only reviewed, CLI-timestamped files", () => {
     "20260923060002_record_production_catalog_security.sql",
     "20260923072607_backfill_legacy_catalog_sync.sql",
     "20260923152957_track_products_product_code_id_unique_index.sql",
+    "20261216063703_rhino_origin_diseno_files_owner_prefix.sql",
+    "20261216064205_rhino_origin_origin_sheets_update_and_verify_guard.sql",
   ]);
 
   for (const activeFile of activeFiles) {

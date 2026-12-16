@@ -4,9 +4,9 @@ This repository shares Supabase project `uzgomevojvzdzfunjhdr` with `rhino-produ
 
 ## Current state
 
-As of 2026-11-23, `supabase/migrations/` mirrors the production ledger exactly: 22 versions, all matched in `supabase migration list --remote`, and `supabase db push --dry-run --remote` reports "Remote database is up to date."
+As of 2026-12-16, `supabase/migrations/` mirrors the production ledger exactly: 24 versions.
 
-- 20 files were downloaded unchanged from the production ledger with `supabase migration fetch`. They were written by several Rhino repositories (product codes, security hardening, product groups, origin) and are kept here as a record of what production ran. Do not edit them.
+- 22 files were downloaded unchanged from the production ledger with `supabase migration fetch`. The two newest (`20261216063703`, `20261216064205`) are rhino-origin's design-file ownership and sheet-update guard, applied to production by hand with their ledger rows in the same transaction. They were written by several Rhino repositories (product codes, security hardening, product groups, origin) and are kept here as a record of what production ran. Do not edit them.
 - 2 files are catalog-owned records: `20260923060002_record_production_catalog_security` and `20260923152957_track_products_product_code_id_unique_index`. Both were marked applied with `supabase migration repair` only after read-only queries proved production already matched their SQL. No schema or data changed during reconciliation.
 
 The other repositories listed above still carry local SQL whose versions differ from the ledger. They must not run `supabase db push` until they are reconciled the same way.
