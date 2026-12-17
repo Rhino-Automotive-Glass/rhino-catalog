@@ -35,6 +35,7 @@ test("active migrations contain only reviewed, CLI-timestamped files", () => {
     "20261216063703_rhino_origin_diseno_files_owner_prefix.sql",
     "20261216064205_rhino_origin_origin_sheets_update_and_verify_guard.sql",
     "20261216155249_rhino_origin_drop_diseno_files_order_code.sql",
+    "20261217185957_rhino_origin_origin_sheets_rls_initplan.sql",
   ]);
 
   for (const activeFile of activeFiles) {

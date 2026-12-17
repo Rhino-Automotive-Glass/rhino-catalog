@@ -4,9 +4,9 @@ This repository shares Supabase project `uzgomevojvzdzfunjhdr` with `rhino-produ
 
 ## Current state
 
-As of 2026-12-16, `supabase/migrations/` mirrors the production ledger exactly: 25 versions.
+As of 2026-12-17, `supabase/migrations/` mirrors the production ledger exactly: 26 versions.
 
-- 23 files were downloaded unchanged from the production ledger with `supabase migration fetch`. The three newest (`20261216063703`, `20261216064205`, `20261216155249`) are rhino-origin's design-file ownership, sheet-update guard and removal of the unused `diseno_files.order_code` column, applied to production by hand with their ledger rows in the same transaction. They were written by several Rhino repositories (product codes, security hardening, product groups, origin) and are kept here as a record of what production ran. Do not edit them.
+- 24 files were downloaded unchanged from the production ledger with `supabase migration fetch`. The four newest (`20261216063703`, `20261216064205`, `20261216155249`, `20261217185957`) are rhino-origin's design-file ownership, sheet-update guard, removal of the unused `diseno_files.order_code` column and once-per-statement `origin_sheets` policies, applied to production by hand with their ledger rows in the same transaction. They were written by several Rhino repositories (product codes, security hardening, product groups, origin) and are kept here as a record of what production ran. Do not edit them.
 - 2 files are catalog-owned records: `20260923060002_record_production_catalog_security` and `20260923152957_track_products_product_code_id_unique_index`. Both were marked applied with `supabase migration repair` only after read-only queries proved production already matched their SQL. No schema or data changed during reconciliation.
 
 The other repositories listed above still carry local SQL whose versions differ from the ledger. They must not run `supabase db push` until they are reconciled the same way.
